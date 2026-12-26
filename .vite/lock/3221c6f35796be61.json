@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "D:/FirstProject/ReactJS/Projects/hooks-lab",
+  "configFile": null,
+  "mode": "development",
+  "pid": 3704,
+  "startTime": "win32:639337849180925299",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}

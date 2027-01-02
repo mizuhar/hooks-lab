@@ -4,18 +4,23 @@ import useClickOutside from "./hooks/useClickOutside.js";
 import useShortcut from "./hooks/useShortcut.js";
 import useCopyToClipboard from "./hooks/useCopyToClipboard.js";
 import useLocalStorage from "./hooks/useLocalStorage.js";
+import useDebounce from "./hooks/useDebounce.js";
+import useFetch from "./hooks/useFetch.js";
 
 export default function App() {
   const [isOpen, toggle, open, close] = useToggle(false);
-  const [note, setNote] = useLocalStorage("draft-note", "" );
+  const [note, setNote] = useLocalStorage("draft-note", "");
   const [isCopied, copy] = useCopyToClipboard(2000);
+  const [todoId, setTodoId] = useState(1);
+  const { data, loading, error } = useFetch(
+    `https://jsonplaceholder.typicode.com/todos/${todoId}`,
+  );
+  const debouncedNote = useDebounce(note, 500);
   const modalRef = useRef(null);
 
   useClickOutside(modalRef, close);
 
   useShortcut("Escape", close);
-
- 
 
   return (
     <div
@@ -77,6 +82,16 @@ export default function App() {
               placeholder="Напиши нещо и пробвай F5..."
               style={{ width: "100%", marginBottom: "1rem", padding: "0.5rem" }}
             />
+            <div
+              style={{ marginTop: "1rem", fontSize: "0.9rem", color: "#555" }}
+            >
+              <p>
+                <strong>Веднага (note):</strong> {note}
+              </p>
+              <p>
+                <strong>Забавено (debouncedNote):</strong> {debouncedNote}
+              </p>
+            </div>
             <div style={{ display: "flex", gap: "0.5rem" }}>
               <button onClick={() => copy(note)} disabled={!note.trim()}>
                 {isCopied ? "Копирано! ✓" : "Копирай бележката"}
@@ -86,6 +101,34 @@ export default function App() {
           </div>
         </div>
       )}
+      <div
+        style={{
+          marginTop: "2rem",
+          padding: "1rem",
+          border: "1px solid #ddd",
+          borderRadius: "8px",
+        }}
+      >
+        <h3>Тест на useFetch (Todo #{todoId})</h3>
+
+        <button onClick={() => setTodoId((prev) => prev + 1)}>
+          Зареди следващото Todo
+        </button>
+
+        {loading && <p>Зареждане...</p>}
+        {error && <p style={{ color: "red" }}>Грешка: {error}</p>}
+        {data && !loading && (
+          <pre
+            style={{
+              background: "#f4f4f4",
+              padding: "0.75rem",
+              borderRadius: "4px",
+            }}
+          >
+            {JSON.stringify(data, null, 2)}
+          </pre>
+        )}
+      </div>
     </div>
   );
 }

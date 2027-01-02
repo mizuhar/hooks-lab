@@ -10,10 +10,12 @@ export default function useShortcut(key, callback) {
             }
         };
 
-        window.addEventListener("keydown", handleKeyDown);
+        const controller = new AbortController();
+
+        window.addEventListener("keydown", handleKeyDown,{signal: controller.signal} );
 
         return () => {
-            window.removeEventListener("keydown", handleKeyDown);
+            controller.abort();
         }
     }, [key, callback]);
 }

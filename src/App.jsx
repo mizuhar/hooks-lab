@@ -39,7 +39,7 @@ export default function App() {
     >
       <div>
         <p>
-          Екран: {width} x {height}px ({isMobile ? "Мобилен" : "Десктоп"})
+          {isMobile ? "Мобилна версия" : "Десктоп версия"}
         </p>
       </div>
 

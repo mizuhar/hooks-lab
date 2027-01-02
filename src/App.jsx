@@ -6,6 +6,7 @@ import useCopyToClipboard from "./hooks/useCopyToClipboard.js";
 import useLocalStorage from "./hooks/useLocalStorage.js";
 import useDebounce from "./hooks/useDebounce.js";
 import useFetch from "./hooks/useFetch.js";
+import useWindowSize from "./hooks/useWindowSize.js";
 
 export default function App() {
   const [isOpen, toggle, open, close] = useToggle(false);
@@ -22,6 +23,9 @@ export default function App() {
 
   useShortcut("Escape", close);
 
+  const { width, height } = useWindowSize();
+  const isMobile = width < 768;
+
   return (
     <div
       style={{
@@ -33,6 +37,12 @@ export default function App() {
         minHeight: "100vh",
       }}
     >
+      <div>
+        <p>
+          Екран: {width} x {height}px ({isMobile ? "Мобилен" : "Десктоп"})
+        </p>
+      </div>
+
       <h1>Hooks Lab</h1>
 
       <div
